@@ -1,0 +1,25 @@
+<h1>GeekTwitter</h1>
+<h3>Tweet詳細</h3>
+<div class="tweet">
+  <p><%= @tweet.body %></p>
+
+  <% if @tweet.video.attached? %>
+    <video controls width="500">
+      <source src="<%= rails_blob_path(@tweet.video) %>" type="video/mp4">
+    </video>
+  <% end %>
+
+  <div class="rating">
+    <% 5.times do |i| %>
+      <span style="color: <%= i < @tweet.rate.to_i ? '#f5b301' : '#ccc' %>">
+        ★
+      </span>
+    <% end %>
+  </div>
+
+  <p><%= @tweet.created_at.strftime("%Y-%m-%d %H:%M") %></p>
+</div>
+
+<%= link_to "編集する", edit_tweet_path(@tweet.id) %>
+
+<%= link_to "Tweet一覧に戻る", tweets_path %>

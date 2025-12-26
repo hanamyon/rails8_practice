@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeekTwitter - 新規Tweet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic&display=swap" rel="stylesheet">
+  <%= stylesheet_link_tag "tweetsnew", "data-turbo-track": "reload" %>
+</head>
+<body>
+  <h1 class="geek-heading">GeekTwitter</h1>
+  <h3 class="geek-heading">新規Tweet</h3>
+
+  <div class="tweet-form-container">
+    <%= form_for @tweet do |f| %>
+      <div class="field">
+        <%= f.label :body %>
+        <%= f.text_field :body, size: 140 %>
+      </div>
+
+      <div class="field">
+        <%= f.label :video, "動画" %><br>
+        <%= f.file_field :video, accept: "video/*" %>
+      </div>
+
+      <div class="field" data-controller="rating">
+        <label>評価</label>
+        <div class="star-area">
+          <% 5.times do |i| %>
+            <span
+              data-action="click->rating#select"
+              data-rating-value="<%= i + 1 %>"
+              data-rating-target="star"
+              class="star"
+            >★</span>
+          <% end %>
+        </div>
+
+        <%= f.hidden_field :rate, data: { rating_target: "input" } %>
+      </div>
+
+      <%= f.submit "Tweetする", class: "tweet-submit-btn" %>
+    <% end %>
+  </div>
+
+  <a href="<%= tweets_path %>" class="back-to-list">Tweet一覧に戻る</a>
+</body>
+</html>

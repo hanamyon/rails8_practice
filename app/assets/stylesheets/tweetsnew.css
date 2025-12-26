@@ -1,0 +1,103 @@
+/* GeekTwitter 全体スタイル（Zero Maru Gothic＋上品カラー） */
+.zen-maru-gothic-regular {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+body {
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  background-color: #f7f5fc; /* 上品な薄ラベンダー */
+  margin: 0;
+  padding: 0;
+  color: #4b456f; /* 落ち着いたグレーパープル */
+}
+
+/* hタグ共通（h1, h2, h3など） */
+.geek-heading {
+  color: #7a6dbb; /* 上品なラベンダー系 */
+  text-align: center;
+  margin-top: 30px;
+  font-weight: bold;
+}
+
+/* 新規Tweetフォーム周り */
+.tweet-form-container {
+  width: 90%;
+  max-width: 500px;
+  margin: 20px auto;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(122, 109, 187, 0.15);
+}
+
+.tweet-form-container label {
+  font-size: 14px;
+  color: #7a6dbb;
+  font-weight: bold;
+}
+
+.tweet-form-container input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 2px solid #cfc7f5;
+  border-radius: 10px;
+  outline: none;
+  transition: 0.3s;
+  background-color: #faf8ff;
+}
+
+.tweet-form-container input[type="text"]:focus {
+  border-color: #7a6dbb;
+  box-shadow: 0 0 8px rgba(122, 109, 187, 0.25);
+}
+
+/* Tweetするボタン */
+.tweet-submit-btn {
+  background-color: #9c8be2;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: 0.2s;
+}
+
+.tweet-submit-btn:hover {
+  background-color: #7a6dbb;
+}
+
+/* Tweet一覧リンク */
+.back-to-list {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #7a6dbb;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.back-to-list:hover {
+  color: #5d528f;
+}
+
+.star-area {
+  margin-top: 8px;
+}
+
+.star {
+  font-size: 32px;
+  cursor: pointer;
+  color: #ccc;
+  margin-right: 4px;
+}
+
+.star:hover {
+  transform: scale(1.1);
+}

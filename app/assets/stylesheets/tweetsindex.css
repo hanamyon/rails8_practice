@@ -1,0 +1,73 @@
+/* 全体フォント（Zen Maru Gothic） */
+body {
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  background-color: #f7f5fc; /* 薄いラベンダー */
+  margin: 0;
+  padding: 0;
+  color: #4b456f; /* グレーパープル */
+}
+
+/* ページタイトル */
+h1, h3 {
+  text-align: center;
+  color: #8373d3;
+  margin-top: 25px;
+  font-weight: bold;
+}
+
+/* 新規投稿ボタン */
+.new-post-link {
+  display: block;
+  width: fit-content;
+  margin: 20px auto;
+  background-color: #9c8be2;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.new-post-link:hover {
+  background-color: #7a6dbb;
+}
+
+/* Tweet一覧全体 */
+.tweets-container {
+  width: 90%;
+  max-width: 700px;
+  margin: 20px auto;
+}
+
+/* 各Tweetカード */
+.tweet {
+  background: #ffffff;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(122, 109, 187, 0.15);
+  color: #4b456f;
+  font-size: 15px;
+}
+
+/* 投稿日時 */
+.tweet time, .tweet .created-at {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #8a84a6;
+}
+
+/* リンク（詳細・編集・削除） */
+.tweet a {
+  margin-right: 12px;
+  color: #7a6dbb;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.tweet a:hover {
+  color: #5d528f;
+}

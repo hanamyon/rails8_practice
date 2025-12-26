@@ -1,0 +1,38 @@
+<%= form_for @tweet do |f| %>
+  <%= f.label :body %>
+  <%= f.text_field :body, :size => 140 %> 
+
+  <% if @tweet.video.attached? %>
+    <p>現在の動画：</p>
+    <video controls width="300">
+      <source src="<%= rails_blob_path(@tweet.video) %>" type="video/mp4">
+    </video>
+  <% end %>
+
+  <p></p>
+  <%= f.label :video, "動画を変更する（任意）" %><br>
+  <%= f.file_field :video, accept: "video/*" %><br>
+
+  <div class="field"
+       data-controller="rating"
+       data-rating-current-value="<%= @tweet.rate || 0 %>">
+
+    <label>評価</label>
+
+    <div class="star-area">
+      <% 5.times do |i| %>
+        <span
+          data-action="click->rating#select"
+          data-rating-value="<%= i + 1 %>"
+          data-rating-target="star"
+          class="star"
+        >★</span>
+      <% end %>
+    </div>
+
+    <%= f.hidden_field :rate, value: @tweet.rate,
+          data: { rating_target: "input" } %>
+  </div>
+
+  <%= f.submit "編集する" %>
+<% end %>

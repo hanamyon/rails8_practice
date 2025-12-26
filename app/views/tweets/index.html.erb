@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeekTwitter - Tweet一覧</title>
+
+  <!-- Google Fonts 読み込み（Zen Maru Gothic） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- CSS 読み込み -->
+  <link rel="stylesheet" href="tweetsindex.css" />
+</head>
+
+<body>
+  <h1>GeekTwitter</h1>
+  <h3>Tweet一覧</h3>
+
+  <!-- 新規投稿ボタン -->
+  <%= link_to "新規投稿へ", tweets_new_path, class: "new-post-link" %>
+
+  <!-- Tweet一覧 -->
+  <div class="tweets-container">
+    <% @tweets.each do |t| %>
+      <div class="tweet">
+        <div class="body"><%= t.body %></div>
+
+        <% if t.video.attached? %>
+          <video controls width="300">
+            <source src="<%= rails_blob_path(t.video) %>" type="video/mp4">
+          </video>
+        <% end %>
+
+        <div class="rating">
+          <% 5.times do |i| %>
+            <span style="color: <%= i < t.rate.to_i ? '#f5b301' : '#ccc' %>">
+              ★
+            </span>
+          <% end %>
+        </div>
+
+
+        <div class="created-at"><%= t.created_at.strftime("%Y-%m-%d %H:%M") %></div>
+
+        <%= link_to "詳細へ", tweet_path(t.id) %>
+        <%= link_to "編集する", edit_tweet_path(t.id) %>
+        <%= link_to "削除する", tweet_path(t.id), data: { turbo_method: :delete } %>
+      </div>
+    <% end %>
+  </div>
+
+</body>
+</html>

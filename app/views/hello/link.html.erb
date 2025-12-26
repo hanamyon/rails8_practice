@@ -1,0 +1,7 @@
+My name is GeekSalon.
+<%= link_to 'トップページ', hello_index_path %>
+<%= link_to '一覧表示', :controller => "tweets", :action => "index" %>
+
+<%= link_to hello_index_path do %>
+ <%= image_tag 'image1.png', class:"logo-image" %>
+<% end %>
