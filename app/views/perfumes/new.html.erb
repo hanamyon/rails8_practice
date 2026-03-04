@@ -1,0 +1,23 @@
+<%= form_for(@perfume) do |f| %>
+  <div class="container-sindan">
+
+    <p>Question1. どちらかと言うと…</p>
+    <%= f.radio_button :q1, "1" %> じっくり考える<br>
+    <%= f.radio_button :q1, "2" %> 行動する<br>
+
+    <p>Question2. 価値観は…</p>
+    <%= f.radio_button :q2, "1" %> 個性派<br>
+    <%= f.radio_button :q2, "2" %> 協調派<br>
+
+    <p>Question3. 人と接するときは…</p>
+    <%= f.radio_button :q3, "1" %> 聞く<br>
+    <%= f.radio_button :q3, "2" %> 話す<br>
+
+    <p>Question4. 大切なのは…</p>
+    <%= f.radio_button :q4, "1" %> 論理<br>
+    <%= f.radio_button :q4, "2" %> 情緒<br>
+
+  </div>
+
+  <%= f.submit "診断する" %>
+<% end %>

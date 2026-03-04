@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -20,12 +21,27 @@
 
   <!-- 新規投稿ボタン -->
   <%= link_to "新規投稿へ", tweets_new_path, class: "new-post-link" %>
+  <%= button_to 'ログアウト', destroy_user_session_path, method: :delete %>
 
   <!-- Tweet一覧 -->
   <div class="tweets-container">
     <% @tweets.each do |t| %>
       <div class="tweet">
+        <%= t.user.email %>
+
+        <% if t.image.attached? %>
+            <%= image_tag t.image, size: '250x200'%>
+        <% end %>
+        
         <div class="body"><%= t.body %></div>
+
+        <div class="tags" style="margin: 5px 0;">
+          <% t.tags.each do |tag| %>
+            <span class="tag-label" style="background-color: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; margin-right: 3px;">
+              #<%= tag.name %>
+            </span>
+          <% end %>
+        </div>
 
         <% if t.video.attached? %>
           <video controls width="300">
@@ -50,6 +66,33 @@
       </div>
     <% end %>
   </div>
+
+  <%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+
+  <% if params[:tag].present? %>
+    <%= hidden_field_tag :tag, params[:tag] %>
+  <% end %>
+
+  <%= text_field_tag :tag %>
+  <%= submit_tag 'タグを追加' %>
+<% end %>
+
+
+  <%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+
+  <% if params[:tag].present? %>
+    <%= hidden_field_tag :tag, params[:tag] %>
+  <% end %>
+
+  <% Tag.all.each do |t| %>
+    <li>
+      <%= check_box :tag_ids, t.name %>
+      <%= t.name %>
+    </li>
+  <% end %>
+
+  <%= submit_tag '検索' %>
+<% end %>
 
 </body>
 </html>

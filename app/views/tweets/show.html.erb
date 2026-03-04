@@ -3,6 +3,14 @@
 <div class="tweet">
   <p><%= @tweet.body %></p>
 
+  <div class="tags">
+    <% @tweet.tags.each do |tag| %>
+      <span class="tag-label" style="background-color: #eee; padding: 2px 8px; border-radius: 4px; margin-right: 5px;">
+        <%= tag.name %>
+      </span>
+    <% end %>
+  </div>
+  
   <% if @tweet.video.attached? %>
     <video controls width="500">
       <source src="<%= rails_blob_path(@tweet.video) %>" type="video/mp4">

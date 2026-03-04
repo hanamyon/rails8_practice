@@ -41,6 +41,22 @@
         <%= f.hidden_field :rate, data: { rating_target: "input" } %>
       </div>
 
+      <div class='form-group'>
+        <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
+            <div class='form-check'>
+                <%= tag.label class: 'form-check-label' do %>
+                    <%= tag.check_box class: 'form-check-input' %>
+                    <%= tag.text %>
+                <% end %>
+            </div>
+        <% end %>
+      </div>
+
+      <div class="field">
+        <%= f.label :image %>
+        <%= f.file_field :image %>
+      </div>
+
       <%= f.submit "Tweetする", class: "tweet-submit-btn" %>
     <% end %>
   </div>

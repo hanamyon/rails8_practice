@@ -8,3 +8,12 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+ 
+body {
+  /*background-image: url("image2.png");*/
+  background-size: cover;     
+  background-repeat: no-repeat;
+  background-position: center; 
+  min-height: 100vh;
+}
+
